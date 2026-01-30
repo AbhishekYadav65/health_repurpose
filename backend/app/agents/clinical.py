@@ -1,5 +1,5 @@
 import json
-from app.core.ollama_client import call_ollama
+from app.core.gemini_client import call_gemini
 from app.trm.refiner import refine_with_trm
 from app.utils.json_sanitizer import safe_json_load
 from app.utils.normalizer import normalize_list
@@ -33,7 +33,7 @@ Return STRICT JSON:
 
     user_prompt = json.dumps(plan, ensure_ascii=False)
 
-    raw = call_ollama(system_prompt, user_prompt, temperature=0.2)
+    raw = call_gemini(system_prompt, user_prompt, temperature=0.2)
 
     refined = refine_with_trm(
         raw,

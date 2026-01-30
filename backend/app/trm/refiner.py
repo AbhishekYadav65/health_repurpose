@@ -1,4 +1,4 @@
-from app.core.ollama_client import call_ollama
+from app.core.gemini_client import call_gemini
 
 
 def refine_with_trm(content_json: str, checklist: list[str]) -> str:
@@ -18,5 +18,5 @@ JSON OUTPUT:
 """
 
     # One critique + one revision pass (MVP-safe)
-    revised = call_ollama(system_prompt, user_prompt, temperature=0.1)
+    revised = call_gemini(system_prompt, user_prompt, temperature=0.1)
     return revised

@@ -1,51 +1,15 @@
-import requests
-import json
-import time
+"""
+Former Ollama client shim.
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "llama3.1:8b"
+This project has migrated to Gemini. Do not call into Ollama anymore.
+If any stray imports remain, switch them to:
 
+    from app.core.gemini_client import call_gemini
 
-def call_ollama(system_prompt: str, user_prompt: str, temperature: float = 0.3) -> str:
-    payload = {
-        "model": MODEL,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ],
-        "options": {
-            "temperature": temperature
-        },
-        "stream": False
-    }
+Set the environment variable `GEMINI_API_KEY` before running.
+"""
 
-    print("\n[OLLAMA] Sending request...")
-    print(f"[OLLAMA] Model: {MODEL}")
-    print(f"[OLLAMA] System prompt length: {len(system_prompt)}")
-    print(f"[OLLAMA] User prompt length: {len(user_prompt)}")
-
-    start = time.time()
-
-    try:
-        res = requests.post(
-            OLLAMA_URL,
-            json=payload,
-            timeout=600  # wait patiently (10 minutes)
-        )
-        res.raise_for_status()
-    except Exception as e:
-        print("[OLLAMA] Request failed")
-        raise e
-
-    elapsed = round(time.time() - start, 2)
-    print(f"[OLLAMA] Response received in {elapsed}s")
-
-    data = res.json()
-
-    # Defensive logging
-    if "message" not in data or "content" not in data["message"]:
-        print("[OLLAMA] Unexpected response format:")
-        print(json.dumps(data, indent=2))
-        raise ValueError("Invalid Ollama response format")
-
-    return data["message"]["content"]
+def call_ollama(*args, **kwargs):
+    raise RuntimeError(
+        "Ollama client removed. Use app.core.gemini_client.call_gemini and set GEMINI_API_KEY."
+    )

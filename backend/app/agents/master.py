@@ -1,5 +1,5 @@
 import json
-from app.core.ollama_client import call_ollama
+from app.core.gemini_client import call_gemini
 from app.trm.refiner import refine_with_trm
 from app.utils.json_sanitizer import safe_json_load
 from app.utils.normalizer import normalize_list
@@ -29,7 +29,7 @@ Return STRICT JSON following this schema:
 }
 """
 
-    raw = call_ollama(system_prompt, f"Query: {query}", temperature=0.3)
+    raw = call_gemini(system_prompt, f"Query: {query}", temperature=0.3)
 
     refined = refine_with_trm(
         raw,
@@ -82,13 +82,13 @@ Return STRICT JSON following this schema:
         ensure_ascii=False
     )
 
-    raw = call_ollama(system_prompt, user_prompt, temperature=0.25)
+    raw = call_gemini(system_prompt, user_prompt, temperature=0.25)
 
     try:
         synthesis = safe_json_load(raw)
     except Exception:
         strict_prompt = system_prompt + "\n\nIMPORTANT: Output ONLY raw JSON. No text."
-        raw_retry = call_ollama(strict_prompt, user_prompt, temperature=0.1)
+        raw_retry = call_gemini(strict_prompt, user_prompt, temperature=0.1)
         synthesis = safe_json_load(raw_retry)
 
     # 🔒 NORMALIZATION (CRITICAL)
